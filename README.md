@@ -37,28 +37,6 @@ The attack line is:
 
 ---
 
-## Scope
-
-dropstream currently runs entirely in the browser. Room state is encoded into the URL hash, recent rooms and scenes use localStorage, and Clean Mode is intended for OBS Browser Source or presentation use.
-
-There is no Supabase, auth, cloud account, backend persistence, Expo, or React Native runtime in this app yet. Do not claim cloud rooms, team accounts, EventSub integration, billing, moderation queues, or private overlay URLs until those features actually exist.
-
----
-
-## Safety Model
-
-Shared links are intentionally conservative:
-
-- Website, SSE, WebSocket, direct image, and direct video panes restored from shared room state start inactive.
-- WebSocket subscription payloads are not sent until the pane is explicitly activated.
-- Room-state decoding requires `version: 1`, rejects oversized payloads, rebuilds tiles from per-kind allowlists, drops unknown fields, and removes invalid focus IDs.
-- Unsafe URL schemes are dropped or normalized before rendering or opening.
-- Website iframes are sandboxed without the `allow-same-origin` + `allow-scripts` combination.
-
-Incognito mode means dropstream does not use local dropstream persistence while enabled. It strips the room hash, avoids recents/scenes/settings/theme writes, skips BroadcastChannel room sync, and clears existing `dropstream:*` localStorage entries when enabled. The `dropstream:*` keys are the internal storage namespace; keep them until a deliberate migration is planned.
-
----
-
 ## Contributors
 
 | Role | Profile |
